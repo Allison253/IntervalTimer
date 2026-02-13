@@ -54,7 +54,7 @@ class TimerFragment : Fragment() {
         savedInstanceState:Bundle?
     ): View {
         super.onCreateView(inflater, container, savedInstanceState)
-        //setRetainInstance(true)
+        setRetainInstance(true)
         (activity as AppCompatActivity?)!!.supportActionBar!!.hide()
         val fragmentBinding= FragmentTimerBinding.inflate(inflater,container  ,false)
         // inflate(inflater, container, false)
@@ -292,6 +292,10 @@ class TimerFragment : Fragment() {
             stopClock()
         }
 
+    }
+
+    override fun onPause() {
+        super.onPause()
     }
 
     private fun onPauseButton(){
